@@ -560,6 +560,21 @@ header #links:after{display:none}
 #projects .exhibit{gap:20px}
 }
 @media(max-width:380px){.devices button{padding:6px 9px}.example{padding:12px}.example button{padding:7px 9px}}
+
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+ @media (prefers-reduced-motion:no-preference){
+ #introHero .scene .subject{animation:mobileFloat 6s ease-in-out infinite;transition:transform .45s ease-out;transform:perspective(950px) translate3d(var(--tx,0px),var(--ty,0px),0) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+ #introHero .scene .orbit{animation:iris 1s ease both,orbit 20s linear infinite}
+ #introHero .scene .stackOrbit:before{animation:orbit 42s linear infinite}
+ #introHero .scene .stackOrbit span{animation-duration:3.4s}
+ #introHero .scene .disc:not(.stackOrbit){animation:iris 1s ease both,phoneGlow 5s ease-in-out infinite}
+ #introHero .scene .mist:before{animation-duration:13s}
+ .techs button[aria-pressed=true] img{animation:tapIcon .6s ease-out}
+ }
+}
+@keyframes mobileFloat{0%,100%{translate:-2px 0}50%{translate:2px -7px}}
+@keyframes phoneGlow{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes tapIcon{45%{scale:1.19;rotate:-6deg}}
 </style></head>
 <body id="top"><script>try{document.documentElement.dataset.theme=localStorage.getItem('ar-theme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script><dialog id="opening" aria-label="Portfolio introduction">
 <div class="dial" aria-hidden="true"><div></div><span></span><i></i></div>
@@ -1030,7 +1045,7 @@ let paused=false,hovered=false,visible=false,clock=0,last=0,raf=0;
 const dots=tiles.map(tile=>{
  const dot=document.createElement('button');dot.className='satellite';dot.title=tile.dataset.name+(tile.closest('#learning')?' (learning)':'');dot.setAttribute('aria-label',dot.title);
  dot.style.setProperty('--color',tile.style.getPropertyValue('--tint'));dot.dataset.symbol=tile.dataset.key;dot.append(tile.querySelector('img').cloneNode());wheel.append(dot);
- dot.onclick=()=>{showSkill(tile);sync();if(innerWidth<=880)panel.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})};
+ dot.onclick=()=>{showSkill(tile);sync();start();if(innerWidth<=880)panel.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})};
  tile.addEventListener('click',sync);
  return dot
 });
@@ -1044,7 +1059,7 @@ function layout(){
 }
 function sync(){dots.forEach((dot,i)=>{dot.hidden=tiles[i].hidden;dot.setAttribute('aria-pressed',tiles[i].getAttribute('aria-pressed'))});layout()}
 choices.forEach(btn=>btn.addEventListener('click',sync));
-function tick(t){raf=0;if(paused||hovered||!visible||reduce.matches||wheel.matches(':focus-within'))return;
+function tick(t){raf=0;if(paused||hovered||!visible||reduce.matches||wheel.querySelector('.satellite:focus-visible'))return;
  if(t-last>=32){clock+=Math.min(60,t-last);last=t;layout()}start()}
 function start(){if(!raf)raf=requestAnimationFrame(tick)}
 freeze.onclick=()=>{paused=!paused;freeze.textContent=paused?'▶  Resume orbit':'Ⅱ  Pause orbit';freeze.setAttribute('aria-pressed',String(paused));start()};
@@ -1072,6 +1087,7 @@ document.querySelectorAll('a[href="#about"]').forEach(link=>link.addEventListene
 const target=document.querySelector('#introHero'),canvas=target.querySelector('.fire'),ctx=canvas.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
 let active=false,id=0,stamp=0;
 const points=Array.from({length:60},(_,i)=>[Math.random(),Math.random(),Math.random()*.85+.2,Math.random()*6]);
+const phonePoints=points.slice(0,24);
 function draw(t){
  id=0;
  if(!active||still.matches)return;
@@ -1082,7 +1098,7 @@ function draw(t){
  ctx.clearRect(0,0,w,h);
  const narrow=w<=760,depth=narrow?Math.min(w,490):h;
  ctx.shadowBlur=8;ctx.shadowColor='#ff2a16';
- for(const [u,v,r,k] of points){
+ for(const [u,v,r,k] of (narrow?phonePoints:points)){
  const x=(narrow?u:.33+.69*u)*w+Math.sin(k+t*.00063)*14;
  const z=(v+t*.000041*r)%1;
  const y=h-depth*z,alpha=Math.sin(z*Math.PI)*(.45+.35*Math.sin(k+t*.0016));
@@ -1096,6 +1112,29 @@ const portrait=target.querySelector('.subject'),ring=target.querySelector('.orbi
 const wide=matchMedia('(min-width:761px)'),opening=document.querySelector('#opening');
 let goalX=0,goalY=0,goalLight=0,frame=0,previous=0;
 const layers=[portrait,ring,halo,mist,canvas];
+let releaseTimer;
+function releaseTouch(){
+ clearTimeout(releaseTimer);
+ for(const k of ['--tx','--ty','--ry','--rx'])portrait.style.removeProperty(k);
+}
+function touchPose(e){
+ if(e.pointerType!=='touch'||!e.isPrimary||still.matches||opening.open||e.target.closest('a,button'))return;
+ const r=portrait.getBoundingClientRect();
+ if(e.clientY<r.top||e.clientY>r.bottom)return;
+ const clamp=n=>Math.max(-1,Math.min(1,n));
+ const x=clamp((e.clientX-r.left)*2/r.width-1),y=clamp((e.clientY-r.top)*2/r.height-1);
+ clearTimeout(releaseTimer);
+ portrait.style.setProperty('--tx',x*9+'px');
+ portrait.style.setProperty('--ty',y*5+'px');
+ portrait.style.setProperty('--ry',x*5+'deg');
+ portrait.style.setProperty('--rx',-y*3+'deg');
+}
+target.addEventListener('pointerdown',touchPose,{passive:true});
+target.addEventListener('pointermove',touchPose,{passive:true});
+window.addEventListener('pointerup',e=>{if(e.pointerType==='touch')releaseTimer=setTimeout(releaseTouch,450)},{passive:true});
+window.addEventListener('pointercancel',releaseTouch,{passive:true});
+still.addEventListener('change',releaseTouch);
+window.addEventListener('pagehide',releaseTouch);
 const axes=Array.from({length:5},()=>({v:0,speed:0}));
 function reset(){
  cancelAnimationFrame(frame);frame=previous=goalX=goalY=goalLight=0;
