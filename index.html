@@ -616,6 +616,17 @@ header{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 @media(max-width:880px){
  .motion-wait:not(:focus-within),.motion-wait:not(:focus-within) img,.motion-wait:not(:focus-within) span,.motion-wait:not(:focus-within) svg{animation-play-state:paused!important}
 }
+@supports (animation-timeline:scroll(root block)) and (scale:0 1){
+ @keyframes progressScroll{from{scale:0 1}to{scale:1 1}}
+ html:not([data-still]) #reading{animation:progressScroll linear both;animation-timeline:scroll(root block)}
+}
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+ #introHero .scene{contain:layout paint}
+ #introHero.offstage .scene{visibility:hidden}
+ #introHero .scene .fire{contain:strict}
+ #wheel.orbit-running .satellite{will-change:transform}
+ .offscreen #wheel .satellite{will-change:auto}
+}
 </style></head>
 <body id="top"><script>
 window.portfolioMotion=(()=>{
@@ -841,7 +852,11 @@ function update(){
  lastScroll=y
 }
 addEventListener('scroll',queueScroll,{passive:true});
-addEventListener('resize',()=>{showBar();measureSections()});
+let navWidth=innerWidth;
+addEventListener('resize',()=>{
+ if(innerWidth===navWidth){queueScroll();return}
+ navWidth=innerWidth;showBar();measureSections()
+});
 addEventListener('hashchange',pin);
 bar.addEventListener('focusin',showBar);
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))pin()});
@@ -908,19 +923,22 @@ document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d){le
 (()=>{
 const meter=document.getElementById('reading'),up=document.getElementById('up');
 let progressFrame=0,range=1;
+const progressCircle=up.querySelector('circle');
+const nativeScroll=CSS.supports('animation-timeline','scroll(root block)')&&CSS.supports('scale','0 1');
 function refreshRange(){range=Math.max(1,document.documentElement.scrollHeight-innerHeight);position()}
 function position(){
  if(progressFrame)return;
  progressFrame=requestAnimationFrame(()=>{
  progressFrame=0;
  const amount=Math.max(0,Math.min(1,scrollY/range));
- meter.style.scale=amount+' 1';
+ if(!nativeScroll||window.portfolioMotion.matches)meter.style.scale=amount+' 1';
  const hide=scrollY<innerHeight*.7;if(up.hidden!==hide)up.hidden=hide;
- up.querySelector('circle').style.strokeDashoffset=100*(1-amount);
+ if(!hide)progressCircle.style.strokeDashoffset=100*(1-amount);
  });
 }
 addEventListener('scroll',position,{passive:true});addEventListener('resize',refreshRange);refreshRange();
 new ResizeObserver(refreshRange).observe(document.body);
+window.portfolioMotion.addEventListener('change',()=>{meter.style.removeProperty('scale');position()});
 // In the stacked layout, wait for each animated group to enter the viewport.
 const stacked=matchMedia('(max-width:880px)');
 const groups=document.querySelectorAll('.bank .techs,.exhibit .story,#compose,#bio .facts');
@@ -1165,20 +1183,27 @@ updateJobs();resetBill();
 <script>
 (()=>{
 const line=document.querySelector('.journey'),entries=[...line.children];
-let nearTrail=false,trailFrame=0;
+let nearTrail=false,trailFrame=0,trailBounds=null;
+function invalidateTrail(){trailBounds=null;trail()}
+const trailResize=new ResizeObserver(invalidateTrail);
+trailResize.observe(document.body);trailResize.observe(line);
 function trail(){
  if(!nearTrail||trailFrame)return;
  trailFrame=requestAnimationFrame(()=>{
   trailFrame=0;
-  const r=line.getBoundingClientRect(),limit=innerHeight*.86;
-  const end=Math.min(1,Math.max(0,(limit-r.top)/r.height));
-  const passed=entries.filter(e=>!e.classList.contains('passed')&&(reduce.matches||e.getBoundingClientRect().top<limit));
+  if(!trailBounds){
+   const r=line.getBoundingClientRect();
+   trailBounds={top:r.top+scrollY,h:r.height,rows:entries.map(e=>e.getBoundingClientRect().top+scrollY)}
+  }
+  const limit=scrollY+innerHeight*.86;
+  const end=Math.min(1,Math.max(0,(limit-trailBounds.top)/trailBounds.h));
+  const passed=entries.filter((e,i)=>!e.classList.contains('passed')&&(reduce.matches||trailBounds.rows[i]<limit));
   line.style.setProperty('--filled',reduce.matches?1:end);
   passed.forEach(e=>e.classList.add('passed'));
  })
 }
-new IntersectionObserver(([v])=>{nearTrail=v.isIntersecting;trail()},{rootMargin:'100px'}).observe(line);
-addEventListener('scroll',trail,{passive:true});addEventListener('resize',trail);
+new IntersectionObserver(([v])=>{nearTrail=v.isIntersecting;invalidateTrail()},{rootMargin:'100px'}).observe(line);
+addEventListener('scroll',trail,{passive:true});addEventListener('resize',invalidateTrail);
 const wheel=document.getElementById('wheel'),freeze=document.getElementById('freeze'),bank=document.querySelector('.bank');
 let paused=false,hovered=false,visible=false;
 const dots=tiles.map(tile=>{
@@ -1223,7 +1248,10 @@ function arrange(){
  if(first&&bank.firstElementChild!==panel)bank.prepend(panel);
  if(!first&&bank.lastElementChild!==panel)bank.append(panel)
 }
-arrange();window.addEventListener('resize',arrange);sync()
+arrange();
+const bankLayout=matchMedia('(max-width:880px)');
+if(bankLayout.addEventListener)bankLayout.addEventListener('change',arrange);else bankLayout.addListener(arrange);
+sync()
 })();
 </script>
 <script>
@@ -1256,17 +1284,20 @@ document.addEventListener('introstart',()=>{suspend();reset();if(small.matches)p
 document.addEventListener('introend',()=>{suspend();delay=setTimeout(start,0)});
 
 const points=Array.from({length:60},(_,i)=>[Math.random(),Math.random(),Math.random()*.85+.2,Math.random()*6]);
-// Pre-render the original ember and glow once per particle, then composite on touch screens.
+// Store all 60 glow tiles on one surface. Clip each cell to keep its original edges.
 let sprites;
 function prepareSparks(){
  if(sprites)return;
- sprites=points.map(([, ,radius])=>{
- const tile=document.createElement('canvas');tile.width=tile.height=28;
- const g=tile.getContext('2d');
+ const sheet=document.createElement('canvas');sheet.width=280;sheet.height=168;
+ const g=sheet.getContext('2d');
+ if(!g)return;
  g.shadowColor='#ff2a16';g.shadowBlur=8;g.fillStyle='rgb(255,139,88)';
- g.beginPath();g.arc(14,14,radius*1.6,0,2*Math.PI);g.fill();
- return tile
+ points.forEach(([, ,radius],i)=>{
+  const x=i%10*28,y=Math.floor(i/10)*28;
+  g.save();g.beginPath();g.rect(x,y,28,28);g.clip();
+  g.beginPath();g.arc(x+14,y+14,radius*1.6,0,2*Math.PI);g.fill();g.restore()
  });
+ sprites=sheet
 }
 let cw=0,ch=0;
 const sizeCanvas=()=>{cw=canvas.clientWidth;ch=canvas.clientHeight};
@@ -1286,12 +1317,12 @@ function draw(t){
  const x=(narrow?u:.33+.69*u)*w+Math.sin(k+t*.00063)*14;
  const z=(v+t*.000041*r)%1;
  const y=h-depth*z,alpha=Math.sin(z*Math.PI)*(.45+.35*Math.sin(k+t*.0016));
- if(narrow){ctx.globalAlpha=alpha;ctx.drawImage(sprites[i],x-14,y-14)}
+ if(narrow&&sprites){ctx.globalAlpha=alpha;ctx.drawImage(sprites,i%10*28,Math.floor(i/10)*28,28,28,x-14,y-14,28,28)}
  else{ctx.globalAlpha=1;ctx.fillStyle='rgba(255,139,88,'+alpha+')';ctx.beginPath();ctx.arc(x,y,r*1.6,0,Math.PI*2);ctx.fill()}
  }
 }
 function start(){if(id)cancelAnimationFrame(id);if(still.matches)ctx.clearRect(0,0,canvas.width,canvas.height);draw(performance.now())}
-new IntersectionObserver(([entry])=>{active=entry.isIntersecting;target.classList.toggle('offstage',!active);if(active)start();else suspend()}).observe(target);
+new IntersectionObserver(([entry])=>{active=entry.isIntersecting;target.classList.toggle('offstage',!active);if(active)start();else{suspend();reset()}}).observe(target);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else start()});
 still.addEventListener('change',start);
 const portrait=target.querySelector('.subject'),ring=target.querySelector('.orbit'),halo=target.querySelector('.disc'),mist=target.querySelector('.mist');
@@ -1299,27 +1330,43 @@ const wide=matchMedia('(min-width:761px)'),opening=document.querySelector('#open
 let goalX=0,goalY=0,goalLight=0,frame=0,previous=0;
 const layers=[portrait,ring,halo,mist,canvas];
 let releaseTimer;
-function releaseTouch(){clearTimeout(releaseTimer);rest()}
-function touchPose(e){
- if(e.pointerType!=='touch'||!e.isPrimary||still.matches||opening.open||e.target.closest('a,button'))return;
- const r=wide.matches?target.getBoundingClientRect():portrait.getBoundingClientRect();
- const centerY=r.top+r.height/2;
- const radius=r.height/2;
- if(Math.abs(e.clientY-centerY)>radius)return;
- clearTimeout(releaseTimer);
- goalX=Math.max(-1,Math.min(1,(e.clientX-innerWidth/2)/(Math.min(innerWidth,target.clientWidth)/2)));
- goalY=Math.max(-1,Math.min(1,(e.clientY-centerY)/radius));
+// Wait for the browser to distinguish a native pan from a tap or press.
+let touch=null,pressTimer=0;
+function cancelPress(){
+ clearTimeout(pressTimer);touch=null;
+}
+function releaseTouch(){cancelPress();clearTimeout(releaseTimer);rest()}
+function touchPose(){
+ if(!touch||still.matches||opening.open||!active)return;
+ const {x,y,cx,cy,rx,ry}=touch;
+ goalX=Math.max(-1,Math.min(1,(x-cx)/rx));
+ goalY=Math.max(-1,Math.min(1,(y-cy)/ry));
  goalLight=1;kick()
 }
-target.addEventListener('pointerdown',touchPose,{passive:true});
-target.addEventListener('pointermove',touchPose,{passive:true});
-window.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&goalLight){clearTimeout(releaseTimer);releaseTimer=setTimeout(releaseTouch,450)}},{passive:true});
+target.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary||still.matches||opening.open||e.target.closest('a,button'))return;
+ const r=(wide.matches?target:portrait).getBoundingClientRect();
+ if(e.clientY<r.top||e.clientY>r.bottom)return;
+ cancelPress();clearTimeout(releaseTimer);
+ touch={id:e.pointerId,x:e.clientX,y:e.clientY,cx:innerWidth/2,cy:r.top+r.height/2,rx:Math.min(innerWidth,target.clientWidth)/2,ry:r.height/2};
+ pressTimer=setTimeout(touchPose,75)
+},{passive:true});
+target.addEventListener('pointermove',e=>{
+ if(!touch||touch.id!==e.pointerId)return;
+ if(!goalLight&&Math.abs(e.clientY-touch.y)>5){cancelPress();return}
+ touch.x=e.clientX;touch.y=e.clientY;
+ if(goalLight)touchPose()
+},{passive:true});
+window.addEventListener('pointerup',e=>{
+ if(!touch||touch.id!==e.pointerId)return;
+ touchPose();cancelPress();releaseTimer=setTimeout(releaseTouch,450)
+},{passive:true});
 window.addEventListener('pointercancel',releaseTouch,{passive:true});
 window.addEventListener('pagehide',reset);
 
 const axes=Array.from({length:5},()=>({v:0,speed:0}));
 function reset(){
- cancelAnimationFrame(frame);frame=previous=goalX=goalY=goalLight=0;
+ cancelPress();clearTimeout(releaseTimer);cancelAnimationFrame(frame);frame=previous=goalX=goalY=goalLight=0;
  axes.forEach(a=>{a.v=a.speed=0});
  for(const el of layers)for(const prop of ['transform','translate','--glowX','--glowY','--lit'])el.style.removeProperty(prop);
 }
@@ -1360,7 +1407,7 @@ target.addEventListener('pointermove',e=>{
  goalLight=1;kick();
 },{passive:true});
 target.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')rest()});target.addEventListener('pointercancel',rest);
-window.addEventListener('blur',rest);window.addEventListener('scroll',rest,{passive:true});
+window.addEventListener('blur',rest);window.addEventListener('scroll',releaseTouch,{passive:true});
 window.addEventListener('pageshow',()=>{
  active=target.getBoundingClientRect().bottom>0&&target.getBoundingClientRect().top<innerHeight;
  target.classList.toggle('offstage',!active);
