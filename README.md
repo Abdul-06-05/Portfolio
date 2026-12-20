@@ -6,15 +6,15 @@ A static website built with HTML, CSS and JavaScript. It includes an animated in
 
 ## Run locally
 
-Open the project folder in VS Code. Right-click `index.html` and choose **Open with Live Server** if the extension is enabled.
-
-You can also run this command from the project folder if Python is installed.
+Open the project folder in VS Code. With Python 3 installed, select **Terminal → New Terminal** and run
 
 ```sh
-python -m http.server 5501 --bind 127.0.0.1
+python run.py
 ```
 
-Open [the local preview](http://127.0.0.1:5501/) and refresh after editing. Press Ctrl+C in the terminal to stop the server. No build or package installation is required.
+The preview opens in your browser. If port 8000 is busy, the script picks a free port. You can always open the link printed in the terminal. Save your changes and refresh the browser. Press Ctrl+C in the terminal to stop the preview.
+
+You can also right-click `index.html` and choose **Open with Live Server** if the extension is enabled.
 
 ## Find the right file
 
