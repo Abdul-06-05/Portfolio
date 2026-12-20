@@ -1,0 +1,650 @@
+/* Experience timeline, skills orbit and learning panel */
+#links {
+  gap: clamp(14px, 2vw, 30px);
+}
+.journey {
+  position: relative;
+  padding-left: 36px;
+  --filled: 0;
+}
+.journey:before,
+.journey:after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.journey:after {
+  background: linear-gradient(#ff1b3a, #ff6f72);
+  transform-origin: top;
+  transform: scaleY(var(--filled));
+}
+.journey .entry {
+  position: relative;
+  border: 0;
+  padding: 0 0 34px;
+}
+.journey .entry:last-child {
+  padding-bottom: 0;
+}
+.journey .entry h3:before {
+  display: none;
+}
+.journey .entry:before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--bg);
+  border-radius: 100%;
+  background: var(--line);
+  left: -37px;
+  top: 6px;
+  box-shadow: 0 0 0 1px var(--line);
+  z-index: 1;
+  transition: 0.4s;
+}
+.journey .passed:before {
+  background: var(--red);
+  box-shadow:
+    0 0 0 1px #f42a46,
+    0 0 16px #ff203759;
+}
+.journey .row {
+  margin-bottom: 4px;
+}
+.journey .entry p {
+  max-width: 650px;
+}
+.journey time {
+  color: var(--highlight);
+}
+.journey .passed > * {
+  animation: enter 0.5s backwards;
+}
+.journey .passed p {
+  animation-delay: 0.12s;
+}
+.skillstage {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: center;
+  gap: 4%;
+}
+.bank {
+  min-width: 0;
+}
+.bank .techs {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+.bank .techs button {
+  min-height: 56px;
+  padding: 10px 8px;
+  flex-direction: row;
+  gap: 8px;
+  text-align: left;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.bank .techs button span,
+.bank .techs img {
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+.bank .techs small {
+  display: none;
+}
+.bank .techs [data-key='oracle'] img {
+  scale: 1.25;
+}
+.bank .techs [data-key='react']:after {
+  content: 'Learning';
+  color: var(--muted);
+  font-size: 10px;
+  position: absolute;
+  bottom: 2px;
+  left: 39px;
+}
+.bank .insight {
+  display: block;
+  margin-top: 30px;
+  min-height: 117px;
+}
+.insight p {
+  margin-top: 6px;
+}
+.planet {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+#wheel {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+  position: relative;
+  background: radial-gradient(circle, #ea163821, transparent 68%);
+}
+#wheel:before,
+#wheel:after,
+.core {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  inset: 8%;
+  pointer-events: none;
+}
+#wheel:after {
+  inset: 25%;
+  border-color: #bd32494f;
+}
+.core {
+  inset: 39%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #2c1923, #080709 70%);
+  border-color: #d0334c88;
+  box-shadow: 0 0 30px #ff123336;
+}
+.core svg {
+  width: 64%;
+}
+.satellite {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 12.6%;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--card);
+  box-shadow: 0 5px 14px #0002;
+  z-index: 1;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  padding: 0;
+}
+.satellite img {
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+}
+.satellite[data-symbol='oracle'] img {
+  width: 80%;
+}
+.satellite[data-symbol='djangorest'] img {
+  background: white;
+  border-radius: 5px;
+}
+[data-theme='dark'] .satellite[data-symbol='github'] img {
+  filter: brightness(0) invert(1);
+}
+[data-theme='dark'] .satellite[data-symbol='django'] img {
+  filter: brightness(4.4);
+}
+.satellite:is(:hover, :focus-visible, [aria-pressed='true']) {
+  border-color: var(--color);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--color) 34%, transparent);
+}
+.satellite[hidden] {
+  display: none;
+}
+#freeze {
+  border-radius: 24px;
+  font:
+    600 13px 'Segoe UI',
+    Arial;
+  width: auto;
+  height: auto;
+  padding: 9px 17px;
+}
+.degree {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  padding: 28px 0;
+  border-block: 1px solid var(--line);
+}
+.degree h3 {
+  font-size: 24px;
+}
+.degree p {
+  margin-top: 5px;
+}
+.years,
+.grade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    bold 15px Consolas,
+    monospace;
+}
+.years span {
+  width: 50px;
+  height: 2px;
+  background: var(--red);
+  position: relative;
+}
+.years span:before,
+.years span:after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 8px;
+  background: var(--red);
+  position: absolute;
+  top: -2.5px;
+}
+.years span:after {
+  right: 0;
+}
+.grade {
+  flex-direction: column;
+  gap: 2px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.grade strong {
+  color: var(--fg);
+  font: 700 34px Arial;
+  letter-spacing: -2px;
+}
+.certTitle {
+  margin: 38px 0 20px;
+}
+.certificates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.credential {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: translate 0.3s;
+}
+.credential > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 16px 0 16px 22px;
+  background: linear-gradient(125deg, #111117, color-mix(in srgb, var(--ink) 22%, #111117));
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+.credential svg {
+  width: 48%;
+  color: var(--ink);
+  transition: transform 0.7s;
+}
+.credential h4 {
+  margin: 0;
+  padding: 20px 22px 24px;
+  line-height: 1.4;
+  font-size: 17px;
+}
+.credential:hover {
+  translate: 0 -4px;
+}
+.credential:hover svg {
+  transform: rotate(25deg) scale(1.12);
+}
+.signature {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.signature small {
+  display: block;
+  color: #bdbbc1;
+  margin-top: 2px;
+}
+.signature .logo .initial {
+  fill: #fff;
+}
+.foot nav {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.foot nav a {
+  font-size: 14px;
+}
+.foot {
+  gap: 26px;
+}
+@media (max-width: 1050px) {
+  .skillstage {
+    grid-template-columns: 38% 1fr;
+  }
+  .bank .techs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .credential > div {
+    font-size: 18px;
+  }
+  .degree {
+    gap: 20px;
+  }
+  #links {
+    gap: 12px;
+  }
+}
+@media (max-width: 880px) {
+  .skillstage {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .planet,
+  .bank {
+    width: 100%;
+  }
+  #wheel {
+    max-width: 380px;
+  }
+  .degree {
+    flex-wrap: wrap;
+  }
+  .degree > div:nth-child(2) {
+    order: 3;
+    width: 100%;
+  }
+  .certificates {
+    gap: 12px;
+  }
+  .credential > div {
+    padding-left: 12px;
+  }
+  .credential h4 {
+    padding: 15px;
+    font-size: 15px;
+  }
+  .head {
+    gap: 8px;
+  }
+  .controls {
+    gap: 7px;
+  }
+  #links a {
+    font-size: 12px;
+  }
+  .head .btn {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 760px) {
+  .journey {
+    padding-left: 27px;
+  }
+  .journey .entry:before {
+    left: -28px;
+  }
+  .certificates {
+    grid-template-columns: 1fr;
+  }
+  .credential > div {
+    padding: 12px 0 12px 20px;
+    font-size: 20px;
+  }
+  .credential svg {
+    width: 41%;
+    max-height: 95px;
+  }
+  .credential h4 {
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+  .degree {
+    gap: 14px;
+  }
+  .degree h3 {
+    font-size: 21px;
+  }
+  .bank .techs button {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 85px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .bank .techs [data-key='react']:after {
+    position: static;
+  }
+  .bank .insight {
+    margin-top: 18px;
+  }
+  .foot nav {
+    gap: 12px 18px;
+  }
+  .foot {
+    align-items: flex-start;
+  }
+  .filters {
+    row-gap: 8px;
+  }
+  .shead {
+    margin-bottom: 8px;
+  }
+  #introHero p {
+    max-width: 100%;
+  }
+}
+html[data-still] #freeze {
+  display: none;
+}
+html[data-still] .credential:hover {
+  translate: none;
+}
+@media (max-width: 880px) {
+  .bank .insight {
+    margin: 0 0 20px;
+    min-height: 0;
+  }
+}
+.core .initial {
+  fill: white;
+  animation: none;
+}
+.core .streak {
+  animation: none;
+}
+.satellite img {
+  width: 64%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.satellite[data-symbol='djangorest'] img {
+  width: 60%;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .bank {
+    padding-right: 23px;
+  }
+  .bank .techs {
+    gap: 6px;
+  }
+  .bank .techs button {
+    padding-inline: 3px;
+  }
+  .bank .techs img,
+  .bank .techs button span {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+#learning h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  margin: 22px 0 12px;
+}
+#learning h3 span {
+  font-size: 12px;
+  letter-spacing: 0;
+  border-radius: 16px;
+  background: #ff344915;
+  color: var(--highlight);
+  padding: 5px 10px;
+}
+.bank #learning .techs [data-key='react']:after {
+  display: none;
+}
+.bank .techs[hidden],
+#learning[hidden] {
+  display: none;
+}
+[data-theme='dark'] :is([data-key='express'], [data-symbol='express']) img {
+  filter: brightness(0) invert(1);
+}
+[data-theme='dark'] :is([data-key='mysql'], [data-symbol='mysql']) img {
+  filter: brightness(1.8);
+}
+.bank .techs button {
+  min-height: 52px;
+}
+.bank .insight {
+  scroll-margin: 90px 0 30px;
+}
+@media (min-width: 1051px) {
+  .bank > .techs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .bank > .techs button {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 78px;
+    padding: 8px 3px;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .bank .techs button {
+    min-height: 82px;
+    overflow-wrap: anywhere;
+  }
+  .bank #learning .techs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bank #learning .techs button {
+    min-height: 66px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    padding: 8px 9px;
+  }
+  .bank .insight {
+    font-size: 14px;
+  }
+  .shead {
+    gap: 16px;
+  }
+}
+/* Icon colors and entrance order */
+.techs button[data-key='python'] {
+  --tint: #5ca2fc;
+  --n: 0;
+}
+.techs button[data-key='django'] {
+  --tint: #37d99a;
+  --n: 1;
+}
+.techs button[data-key='djangorest'] {
+  --tint: #ff5864;
+  --n: 2;
+}
+.techs button[data-key='orm'] {
+  --tint: #39dbad;
+  --n: 3;
+}
+.techs button[data-key='api'] {
+  --tint: #b294ff;
+  --n: 4;
+}
+.techs button[data-key='sql'] {
+  --tint: #58baff;
+  --n: 5;
+}
+.techs button[data-key='oracle'] {
+  --tint: #ff4545;
+  --n: 6;
+}
+.techs button[data-key='mysql'] {
+  --tint: #4cb2dc;
+  --n: 14;
+}
+.techs button[data-key='postgresql'] {
+  --tint: #559ad6;
+  --n: 15;
+}
+.techs button[data-key='html5'] {
+  --tint: #ff764e;
+  --n: 7;
+}
+.techs button[data-key='css3'] {
+  --tint: #34aeff;
+  --n: 8;
+}
+.techs button[data-key='javascript'] {
+  --tint: #f0ce35;
+  --n: 9;
+}
+.techs button[data-key='git'] {
+  --tint: #ff7144;
+  --n: 11;
+}
+.techs button[data-key='github'] {
+  --tint: #a9abc9;
+  --n: 12;
+}
+.techs button[data-key='vscode'] {
+  --tint: #3aabff;
+  --n: 13;
+}
+.techs button[data-key='mongodb'] {
+  --tint: #49ae58;
+  --n: 16;
+}
+.techs button[data-key='express'] {
+  --tint: #9da9ba;
+  --n: 17;
+}
+.techs button[data-key='react'] {
+  --tint: #61dafb;
+  --n: 18;
+}
+.techs button[data-key='nodejs'] {
+  --tint: #75bf57;
+  --n: 19;
+}
+.credential-1 {
+  --ink: #ff7548;
+}
+.credential-2 {
+  --ink: #609dff;
+}
+.credential-3 {
+  --ink: #38c798;
+}

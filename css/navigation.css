@@ -1,0 +1,208 @@
+/* Fixed navigation and mobile menu */
+html {
+  scroll-padding-top: 94px;
+}
+body {
+  padding-top: 84px;
+}
+header {
+  position: fixed;
+  inset: 12px 0 auto;
+  margin: auto;
+  width: min(94%, 1230px);
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-radius: 38px;
+  box-shadow: 0 7px 26px #0002;
+  transition:
+    top 0.32s ease,
+    opacity 0.27s;
+  z-index: 15;
+}
+header.away {
+  top: -105px;
+  opacity: 0;
+}
+header .head {
+  width: 100%;
+  height: 64px;
+  padding: 0 14px 0 26px;
+  gap: 18px;
+}
+header .logo {
+  transition:
+    filter 0.3s,
+    scale 0.3s;
+}
+header .logo:hover {
+  filter: drop-shadow(0 0 9px #ff24449e);
+  scale: 1.07;
+}
+header .logo svg {
+  width: 53px;
+}
+header #links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.1vw, 34px);
+}
+header #links a {
+  display: block;
+  font-size: 14px;
+  padding: 10px 0;
+  transition: color 0.2s;
+}
+header #links a:after {
+  display: none;
+}
+header #links:after {
+  content: '';
+  position: absolute;
+  left: var(--marker, 0);
+  bottom: 1px;
+  width: var(--span, 0);
+  height: 2px;
+  border-radius: 4px;
+  background: #ff324a;
+  box-shadow: 0 0 9px #ff24446e;
+  transition:
+    left 0.32s cubic-bezier(0.22, 0.7, 0.25, 1),
+    width 0.28s;
+}
+header #links a.current {
+  color: var(--highlight);
+}
+header .theme {
+  transition:
+    rotate 0.4s,
+    background 0.3s;
+}
+.theme:active {
+  rotate: 75deg;
+}
+header .theme svg {
+  animation: navRotate 0.45s ease both;
+}
+.theme .sun,
+.theme .moon {
+  transform-origin: center;
+  animation: navRotate 0.38s both;
+}
+
+#reading {
+  bottom: -1px;
+  left: 3%;
+  width: 94%;
+  height: 1px;
+  opacity: 0.7;
+}
+#introHero {
+  min-height: clamp(610px, calc(100svh - 84px), min(74vw, 835px));
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  header #links {
+    gap: 16px;
+  }
+  header #links a {
+    font-size: 13px;
+  }
+  .head .controls {
+    gap: 8px;
+  }
+}
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 81px;
+  }
+  body {
+    padding-top: 74px;
+  }
+  header {
+    top: 9px;
+    width: 94%;
+  }
+  header .head {
+    height: 56px;
+    padding: 0 9px 0 18px;
+    gap: 6px;
+  }
+  header .logo svg {
+    width: 44px;
+  }
+  .head .controls {
+    gap: 7px;
+  }
+  header .controls button {
+    width: 36px;
+    height: 36px;
+  }
+  header .controls .btn {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+  header .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  header .menu span {
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.2s;
+  }
+  header .menu[aria-expanded='true'] span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  header .menu[aria-expanded='true'] span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+  header #links {
+    display: none;
+  }
+  header #links.open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: absolute;
+    inset: calc(100% + 9px) 0 auto;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 22px 45px #0005;
+    animation: menuIn 0.28s ease-out both;
+    max-height: calc(100dvh - 95px);
+    overflow: auto;
+  }
+  header #links.open a {
+    display: block;
+    width: 100%;
+    padding: 13px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  header #links.open a.current {
+    background: #f6314515;
+  }
+  header #links.open a:hover {
+    background: #8881;
+  }
+  header #links:after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  #introHero {
+    min-height: 0;
+  }
+}
+html[data-still] header * {
+  animation: none !important;
+  transition: none !important;
+}

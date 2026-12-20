@@ -1,0 +1,427 @@
+/* Opening sequence, progress indicator and replay controls */
+#opening {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  max-height: none;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: white;
+  background: radial-gradient(ellipse at center, #260c15 0%, #0a090d 53%, #060608 100%);
+  animation: none;
+}
+#opening::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+#opening[open] {
+  display: grid;
+  place-items: center;
+}
+#opening.leaving {
+  animation: curtain 0.5s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+html:has(#opening[open]) {
+  overflow: hidden;
+}
+.opening #introHero * {
+  animation: none !important;
+}
+#opening .dial {
+  position: absolute;
+  width: min(70vmin, 580px);
+  aspect-ratio: 1;
+  border: 1px solid #ff456028;
+  border-radius: 50%;
+  animation: unfold 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.dial:before,
+.dial:after,
+.dial div {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.dial:before {
+  inset: -7%;
+  background: repeating-conic-gradient(#ff5f7855 0deg 0.3deg, transparent 0.3deg 4deg);
+  mask: radial-gradient(closest-side, transparent 97%, black 97%);
+  animation: turn 2s ease both;
+}
+.dial:after {
+  inset: 6%;
+  border: 1px solid #ffffff09;
+}
+.dial div {
+  inset: -1px;
+  border: 2px solid transparent;
+  border-top-color: #ff2643;
+  border-bottom-color: #ff2643;
+  animation: turn 1.85s cubic-bezier(0.4, 0.05, 0.2, 1) both;
+}
+.ident {
+  z-index: 1;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.ident svg {
+  width: clamp(110px, 26vmin, 208px);
+  overflow: visible;
+  margin-bottom: 10px;
+}
+.initial {
+  fill: url(#metal);
+  animation: arrive 0.68s cubic-bezier(0.15, 0.8, 0.3, 1) both;
+  --from: -65px;
+}
+.initial.end {
+  --from: 65px;
+  animation-delay: 0.08s;
+}
+.streak {
+  fill: #ff2441;
+  filter: drop-shadow(0 0 10px #ff19367a);
+  animation: slash 0.45s 0.16s both;
+  transform-origin: center;
+}
+.ident strong {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font: 700 clamp(15px, 3.5vmin, 26px) Arial;
+  letter-spacing: 0.13em;
+  animation: enter 0.48s 0.28s both;
+}
+.ident small {
+  font:
+    600 clamp(9px, 1.9vmin, 13px) Consolas,
+    monospace;
+  text-transform: uppercase;
+  color: #ff7181;
+  letter-spacing: 0.13em;
+  animation: enter 0.45s 0.42s both;
+}
+#skip,
+#again,
+.copies button {
+  color: #efeff3;
+  width: auto;
+  height: auto;
+  border-radius: 32px;
+  border: 1px solid #ffffff30;
+  padding: 10px 15px;
+  gap: 9px;
+  font:
+    600 13px 'Segoe UI',
+    Arial;
+  background: #10101480;
+}
+#skip {
+  position: absolute;
+  bottom: 6%;
+  right: 5%;
+  outline: none;
+}
+#skip:focus-visible {
+  border-color: #ff697e;
+}
+#skip span {
+  color: var(--red);
+}
+#again {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: transparent;
+}
+#again:hover,
+#skip:hover,
+.copies button:hover {
+  border-color: var(--red);
+  background: #cc1530;
+  color: white;
+}
+#again:hover svg {
+  rotate: 360deg;
+}
+#again svg {
+  transition: rotate 0.6s;
+}
+
+#reading {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  background: var(--red);
+  width: 100%;
+  height: 2px;
+  scale: 0 1;
+  transform-origin: left;
+}
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  width: min(1180px, 88%);
+  margin: auto;
+  padding: 35px 0;
+  gap: 3%;
+}
+.proof a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  font-size: 15px;
+}
+.proof a + a {
+  border-left: 1px solid var(--line);
+  padding-left: 10%;
+}
+.proof b {
+  font-size: clamp(32px, 3vw, 46px);
+  letter-spacing: -0.06em;
+  color: var(--highlight);
+}
+.copies {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.copies span {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #again {
+    position: static;
+    translate: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .byline .place {
+    display: none;
+  }
+  .proof {
+    gap: 0;
+    width: 94%;
+    padding: 24px 0;
+  }
+  .proof a {
+    flex-direction: column;
+    text-align: center;
+    padding: 0 5px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .proof a + a {
+    padding-left: 5px;
+  }
+  .proof b {
+    font-size: 29px;
+  }
+  .proof {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .copies {
+    gap: 8px;
+  }
+  .copies button {
+    padding: 10px 13px;
+  }
+}
+html[data-still] #again,
+html[data-still] #opening {
+  display: none !important;
+}
+html[data-still] .byline .place {
+  display: flex;
+}
+
+.logo svg {
+  width: 58px;
+  height: 32px;
+}
+.logo .initial {
+  animation: none;
+  fill: var(--fg);
+}
+.logo .streak {
+  filter: none;
+}
+.logo:hover .streak {
+  animation: slash 0.45s both;
+}
+#introHero .hello {
+  font:
+    600 13px Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #ff6c79;
+}
+#introHero p {
+  max-width: min(90%, 490px);
+}
+#opening .dial span,
+#opening .dial i {
+  position: absolute;
+  border-radius: 50%;
+  inset: 12%;
+  border: 1px solid #ff3b551f;
+  animation: reverseDial 2.2s ease both;
+}
+#opening .dial i {
+  inset: -4%;
+  animation-direction: reverse;
+}
+.dial span:before,
+.dial i:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 50% -50%;
+  background: #ff3850;
+  box-shadow: 0 0 14px 3px #ff19367a;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.dial i:before {
+  width: 4px;
+  height: 4px;
+}
+#opening .ident:after {
+  content: '';
+  height: 2px;
+  width: 56%;
+  background: linear-gradient(90deg, #85152f, #ff3449, #fff);
+  transform-origin: left;
+  animation: trace 1.55s cubic-bezier(0.35, 0.2, 0.2, 1) both;
+  margin-top: 8px;
+}
+#opening.leaving {
+  animation: aperture 0.65s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+#opening.leaving .dial {
+  animation: expandRing 0.65s ease-in both;
+}
+#opening.leaving .ident {
+  animation: fadeMark 0.4s ease both;
+}
+
+#reading {
+  background: linear-gradient(90deg, #c20b25, #ff5264);
+  box-shadow: 0 0 8px #fc233c7d;
+}
+#up {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+  background: #121217;
+  color: #fff;
+  font-size: 21px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px #0004;
+}
+#up[hidden] {
+  display: none;
+}
+#up svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 100;
+}
+.proof b {
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.25s;
+}
+.proof a:hover b {
+  transform: translateY(-4px);
+}
+.proof a {
+  color: var(--muted);
+}
+.proof a:hover {
+  color: var(--fg);
+}
+.copies button:before {
+  content: '';
+  width: 10px;
+  height: 12px;
+  border: 1.4px solid currentColor;
+  border-radius: 2px;
+  box-shadow:
+    -3px -3px 0 -1px #19191d,
+    -3px -3px 0 0 currentColor;
+}
+.copies button.done {
+  border-color: #43ca96;
+  color: #8deab9;
+  background: #0b3025;
+}
+.copies button.done:before {
+  content: '✓';
+  box-shadow: none;
+  border: 0;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  #introHero {
+    padding-top: 30px;
+    padding-bottom: min(98vw, 470px);
+  }
+  #introHero p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  #introHero .hello {
+    font-size: 12px;
+  }
+  .logo svg {
+    width: 48px;
+  }
+  #up {
+    right: 9px;
+    bottom: 10px;
+    width: 37px;
+    height: 37px;
+  }
+  .copies button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .foot {
+    padding-right: 32px;
+  }
+}
+@media (max-width: 360px) {
+  .copies button {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .proof a {
+    font-size: 11px;
+  }
+}
+html[data-still] #opening[open] {
+  display: none;
+}

@@ -1,0 +1,375 @@
+/* Biography, highlights and education */
+.workLink {
+  display: inline-flex;
+  gap: 10px;
+  color: #eee;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 20px;
+  align-items: center;
+}
+.workLink span {
+  color: #ff5668;
+  font-size: 19px;
+}
+#introHero.restartHero * {
+  animation: none !important;
+}
+#bio {
+  padding-bottom: 0;
+}
+.storyHead {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.storyHead h2 {
+  margin-bottom: 24px;
+}
+.storyHead p,
+.origin p {
+  font-size: 17px;
+  line-height: 1.67;
+}
+.storyHead p + p {
+  margin-top: 12px;
+}
+.facts {
+  padding: 5px 26px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 19px;
+}
+.facts > div,
+.facts > a {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-weight: 600;
+  padding: 17px 0;
+}
+.facts > a {
+  border-block: 1px solid var(--line);
+}
+.facts > a span {
+  margin-left: auto;
+}
+.facts small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  margin-bottom: 3px;
+}
+.facts em {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  font-style: normal;
+}
+.facts svg {
+  width: 24px;
+  flex: none;
+  stroke: var(--highlight);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+.origin {
+  margin: 34px 0 4px;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: 30px 32px;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #e7274017, transparent 85%), var(--card);
+  border: 1px solid var(--line);
+}
+.origin a {
+  color: var(--highlight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.origin h3 {
+  font-size: 26px;
+}
+#about .proof {
+  width: 100%;
+  gap: 0;
+  grid-template-columns: repeat(4, 1fr);
+}
+#about .proof a {
+  padding-right: 14px;
+}
+#about .proof a + a {
+  padding-left: 8%;
+}
+@media (max-width: 1050px) {
+  .storyHead {
+    gap: 4%;
+  }
+  .facts {
+    padding: 3px 16px;
+  }
+  .facts > div,
+  .facts > a {
+    font-size: 14px;
+  }
+  .badge.js {
+    right: 40%;
+  }
+  .badge.py {
+    right: 39%;
+  }
+  .badge.dj {
+    right: 3%;
+  }
+  #about .proof a {
+    font-size: 13px;
+    gap: 9px;
+  }
+}
+@media (max-width: 760px) {
+  #introHero .intro p {
+    max-width: 355px;
+  }
+  #introHero .workLink {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  #introHero .scene .badge {
+    width: 39px;
+    top: auto;
+  }
+  .badge.py {
+    right: calc(50% + min(29vw, 140px));
+    bottom: min(62vw, 290px);
+  }
+  .badge.dj {
+    right: calc(50% - min(42vw, 188px));
+    bottom: min(52vw, 255px);
+  }
+  .badge.js {
+    right: calc(50% + min(31vw, 145px));
+    bottom: min(29vw, 134px);
+  }
+  .storyHead,
+  .origin {
+    grid-template-columns: 100%;
+    gap: 18px;
+  }
+  .storyHead p,
+  .origin p {
+    font-size: 16px;
+  }
+  .origin {
+    padding: 22px;
+    margin-top: 20px;
+  }
+  #about .proof {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 22px;
+  }
+  #about .proof a,
+  #about .proof a + a {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  #about .proof a:nth-child(3) {
+    border: none;
+  }
+}
+html[data-still] #introHero .role span:after {
+  display: none;
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  #introHero .intro p {
+    max-width: 85%;
+  }
+}
+#introHero .intro .role {
+  min-height: 1.25em;
+}
+
+#bio .bioTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-bottom: 22px;
+}
+#bio .bioTitle h2 {
+  margin: 0;
+}
+#bio .bioStatus {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border: 1px solid #35bf802f;
+  background: #3fca8a12;
+  color: #087344;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+}
+[data-theme='dark'] #bio .bioStatus {
+  color: #8ee9ba;
+}
+#bio .bioStatus i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #27c479;
+  animation: pulsework 2.6s infinite;
+}
+#bio p a {
+  color: var(--highlight);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#bio .facts svg {
+  box-sizing: content-box;
+  background: #f72d4010;
+  border-radius: 12px;
+  padding: 10px;
+  width: 22px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+#bio .facts > :hover svg {
+  transform: translateY(-3px) rotate(-6deg);
+}
+#bio.shown .facts svg {
+  animation: bioIcon 0.65s 0.12s backwards;
+}
+#bio.shown .facts a svg {
+  animation-delay: 0.25s;
+}
+#bio.shown .facts div:last-child > svg {
+  animation-delay: 0.4s;
+}
+
+#bio .bioRoad {
+  margin-top: 40px;
+  padding: 28px 32px 31px;
+  background: linear-gradient(125deg, #db153411, transparent 58%), var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+#bio .bioRoad ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  position: relative;
+  gap: 4%;
+}
+#bio .bioRoad ol:before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  height: 2px;
+  width: 69.4%;
+  background: linear-gradient(90deg, var(--red), #f74f6277);
+  transform-origin: left;
+}
+#bio .bioRoad li {
+  position: relative;
+  padding-top: 29px;
+}
+#bio .bioRoad li:before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow:
+    0 0 0 5px var(--card),
+    0 0 0 6px #fa30434d;
+}
+#bio .bioRoad h4 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  margin: 0 0 7px;
+}
+#bio .bioRoad p {
+  font-size: 15px;
+  line-height: 1.62;
+}
+@media all {
+  #bio .bioRoad.draw ol:before {
+    animation: drawBio 1s ease-out backwards;
+  }
+  #bio .bioRoad.draw li {
+    animation: enter 0.52s backwards;
+  }
+  #bio .bioRoad.draw li:nth-child(2) {
+    animation-delay: 0.23s;
+  }
+  #bio .bioRoad.draw li:nth-child(3) {
+    animation-delay: 0.46s;
+  }
+}
+
+@media (max-width: 900px) {
+  #bio .bioRoad {
+    padding: 24px;
+  }
+  #bio .bioRoad ol {
+    display: block;
+  }
+  #bio .bioRoad li {
+    padding: 0 0 24px 30px;
+  }
+  #bio .bioRoad li:last-child {
+    padding-bottom: 0;
+  }
+  #bio .bioRoad li:before {
+    top: 8px;
+  }
+  #bio .bioRoad ol:before {
+    display: none;
+  }
+  #bio .bioRoad li:not(:last-child):after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 20px;
+    bottom: -2px;
+    width: 2px;
+    background: #ed374f77;
+  }
+  #bio .bioRoad h4 {
+    font-size: 18px;
+  }
+  #bio .facts svg {
+    width: 19px;
+    padding: 7px;
+  }
+}
+@media (max-width: 760px) {
+  #bio .bioRoad {
+    margin-top: 22px;
+    padding: 20px 17px;
+  }
+  #bio .bioTitle {
+    gap: 11px;
+    margin-bottom: 15px;
+  }
+  #bio .bioStatus {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  #bio .facts > div,
+  #bio .facts > a {
+    gap: 10px;
+  }
+}

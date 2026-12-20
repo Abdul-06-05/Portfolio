@@ -1,0 +1,375 @@
+/* Contact methods and message composer */
+#contact {
+  background: #0b0b10;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fafafa;
+}
+#contact:before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 78% 59%, #9c122856, transparent 42%),
+    radial-gradient(ellipse at 20% 16%, #610d201f, transparent 35%);
+  z-index: -1;
+  animation: ambient 12s ease-in-out alternate infinite;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  gap: 7%;
+  align-items: center;
+}
+.contactGrid > * {
+  min-width: 0;
+}
+.contactGrid.arrived .direct {
+  animation: enter 0.55s both;
+}
+.contactGrid.arrived form {
+  animation: enter 0.65s 0.1s both;
+}
+.availability,
+.where,
+.quick,
+.quick a,
+.method,
+.method a,
+.sendActions,
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.availability {
+  color: #7be6b1;
+  font-size: 14px;
+  font-weight: 600;
+}
+.availability i {
+  background: #52dc96;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #43d48d18;
+  margin: 0 4px;
+  animation: pulsework 2s infinite;
+}
+
+#contact h2 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin: 19px 0 14px;
+  line-height: 1.05;
+}
+#contact p,
+.where {
+  color: #c3c1ca;
+  font-size: 16px;
+}
+.where {
+  margin: 11px 0 24px;
+  gap: 6px;
+  font-size: 14px;
+}
+.where svg {
+  color: #ff5967;
+}
+.method,
+#compose {
+  background: #ffffff05;
+  border: 1px solid #ffffff21;
+  border-radius: 15px;
+  backdrop-filter: blur(14px);
+}
+.method {
+  margin-top: 10px;
+  gap: 4px;
+  transition: 0.25s;
+  padding-right: 12px;
+  --shine: #ff596d;
+}
+.method:nth-child(2) {
+  --shine: #56e79c;
+}
+.method:hover,
+.method:focus-within {
+  border-color: var(--shine);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--shine) 10%, transparent);
+}
+.method a {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 13px 8px 13px 15px;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.method a:hover {
+  color: white;
+}
+.method small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #bbb9c5;
+}
+.method a i {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--shine) 11%, transparent);
+  border-radius: 12px;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--shine);
+}
+.method a b {
+  margin-left: auto;
+  color: var(--shine);
+}
+.method svg {
+  width: 21px;
+  height: 21px;
+}
+.method button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  color: #cdccd3;
+  border: 0;
+  border-radius: 9px;
+}
+.method button svg {
+  width: 17px;
+}
+.method button:hover {
+  background: #ffffff13;
+  color: white;
+}
+.method button.success {
+  background: #63ffad1f;
+  color: #6ef9ad;
+}
+.quick {
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+.quick a {
+  font-weight: 600;
+  font-size: 15px;
+  gap: 7px;
+}
+.quick img {
+  filter: brightness(0) invert(1);
+}
+.quick a:hover :is(img, svg) {
+  transform: translateY(-3px);
+}
+.quick :is(img, svg) {
+  transition: transform 0.3s;
+}
+.copied,
+#formNote {
+  min-height: 20px;
+  font-size: 13px;
+  color: #8ceeb0;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+#compose {
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff0b, #ffffff04), #16151bd4;
+}
+#compose h3 {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+#compose label {
+  display: block;
+  color: #eeeef3;
+  font:
+    600 14px 'Segoe UI',
+    Arial;
+  margin-top: 20px;
+  min-width: 0;
+}
+.identity label {
+  flex: 1;
+}
+.identity {
+  gap: 14px;
+}
+#compose input,
+#compose textarea {
+  display: block;
+  width: 100%;
+  color: white;
+  background: #09090f99;
+  border: 1px solid #ffffff28;
+  border-radius: 11px;
+  padding: 13px;
+  font:
+    15px/1.5 'Segoe UI',
+    Arial;
+  margin-top: 8px;
+  resize: vertical;
+}
+#compose textarea[hidden] {
+  display: none;
+}
+#compose :is(input, textarea)::placeholder {
+  color: #a4a2ae;
+}
+#compose :is(input, textarea):focus {
+  outline: 2px solid #ff4b6344;
+  border-color: #ff4358;
+}
+.sendActions {
+  margin-top: 22px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sendActions button {
+  width: auto;
+  height: auto;
+  font:
+    600 14px 'Segoe UI',
+    Arial;
+  padding: 13px 19px;
+  border-radius: 28px;
+}
+#copyText {
+  border: 1px solid #ffffff38;
+  color: white;
+}
+#copyText:hover {
+  border-color: #ff4358;
+}
+#compose p {
+  font-size: 13px;
+  margin-top: 13px;
+}
+.foot {
+  margin-top: 42px;
+}
+@media (max-width: 1000px) {
+  .contactGrid {
+    gap: 4%;
+  }
+  .identity {
+    display: block;
+  }
+  .method a {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .quick {
+    gap: 12px;
+  }
+  .method a i {
+    width: 30px;
+    height: 34px;
+  }
+  .sendActions button {
+    padding: 12px 14px;
+  }
+}
+@media (max-width: 850px) {
+  .contactGrid {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  #contact {
+    padding-top: 42px;
+  }
+  .identity {
+    display: flex;
+  }
+}
+@media (max-width: 550px) {
+  .identity {
+    display: block;
+  }
+  #contact > div {
+    width: 90%;
+  }
+  .method {
+    padding-right: 5px;
+  }
+  .method a {
+    padding: 12px 7px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .method a b {
+    display: none;
+  }
+  .method button {
+    width: 32px;
+  }
+  .method a i {
+    width: 29px;
+    height: 32px;
+  }
+  .method a svg {
+    width: 17px;
+  }
+  .quick {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .quick a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #compose {
+    padding: 22px 16px 12px;
+  }
+  #compose h3 {
+    font-size: 27px;
+  }
+  #compose input,
+  #compose textarea {
+    font-size: 16px;
+  }
+  .sendActions button {
+    font-size: 13px;
+    padding: 12px 13px;
+  }
+  .sendActions {
+    gap: 7px;
+  }
+  .foot {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 370px) {
+  .sendActions button {
+    width: 100%;
+  }
+  .method a {
+    font-size: 12px;
+    letter-spacing: -0.3px;
+  }
+  .method a i {
+    display: none;
+  }
+  .quick a {
+    font-size: 12px;
+  }
+}
+html[data-still] #contact:before {
+  animation: none;
+}
+@media (max-width: 850px) {
+  body:has(#links a.current[href='#contact']) #up,
+  body:has(#compose:focus-within) #up {
+    display: none;
+  }
+}

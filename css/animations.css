@@ -1,0 +1,353 @@
+/* Animation keyframes in original cascade order */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0.06);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) rotateX(-65deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes iris {
+  from {
+    clip-path: circle(0%);
+  }
+  to {
+    clip-path: circle(75%);
+  }
+}
+
+@keyframes portrait {
+  from {
+    opacity: 0;
+    transform: translateY(6%) scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.55) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes salute {
+  35% {
+    transform: scale(1.18) rotate(-12deg);
+  }
+  70% {
+    transform: scale(1.05) rotate(6deg);
+  }
+}
+
+@keyframes levitate {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes spinlogo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-155deg);
+  }
+  to {
+    transform: rotate(32deg);
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slash {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes curtain {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 130%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% -31%, 0 0);
+  }
+}
+
+@keyframes reverseDial {
+  from {
+    transform: rotate(155deg);
+  }
+  to {
+    transform: rotate(-70deg);
+  }
+}
+
+@keyframes expandRing {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes trace {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeMark {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(5px);
+  }
+}
+
+@keyframes aperture {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shotin {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slidepost {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ambient {
+  to {
+    transform: translate(-7%, 5%) scale(1.08);
+  }
+}
+
+@keyframes pulsework {
+  50% {
+    box-shadow: 0 0 0 8px #43d48d03;
+  }
+}
+
+@keyframes bioIcon {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawBio {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes navRotate {
+  from {
+    opacity: 0.3;
+    rotate: -65deg;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-11px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cloudA {
+  from {
+    transform: scale(1.02) translate(0, 2%);
+  }
+  to {
+    transform: scale(1.09) translate(-3%, -4%) rotate(-3deg);
+  }
+}
+
+@keyframes cloudB {
+  from {
+    transform: rotate(5deg) translate(-12%, 7%);
+  }
+  to {
+    transform: rotate(-6deg) translate(5%, -8%);
+  }
+}
+
+@keyframes portraitIn {
+  0% {
+    opacity: 0;
+    filter: brightness(0.27) saturate(0.6);
+    transform: translateY(4%) scale(1.06);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) contrast(1.05) saturate(0.9);
+    transform: none;
+  }
+}
+
+@keyframes driftLogo {
+  from {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(6px) rotate(3deg);
+  }
+}
+
+@keyframes setCount {
+  45% {
+    transform: translateY(-3px);
+    text-shadow: 0 0 24px #ff254766;
+  }
+}
+
+@keyframes mobileFloat {
+  0%,
+  100% {
+    translate: calc(var(--centerX, 0%) - 3px) 0;
+  }
+  50% {
+    translate: calc(var(--centerX, 0%) + 3px) -9px;
+  }
+}
+
+@keyframes skillPath {
+  from {
+    transform: rotate(var(--angle)) translateY(var(--radius)) rotate(calc(0deg - var(--angle)));
+  }
+  to {
+    transform: rotate(calc(var(--angle) + var(--turn))) translateY(var(--radius))
+      rotate(calc(0deg - var(--angle) - var(--turn)));
+  }
+}
+
+@keyframes progressScroll {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}

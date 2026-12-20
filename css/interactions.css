@@ -1,0 +1,130 @@
+/* Guided tours, messaging controls and case studies */
+.tourBar,
+.channel,
+.example > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tourBar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.tourBar .devices {
+  margin: 0;
+}
+.tourBar .tourPlay,
+.channel button,
+.example button {
+  background: var(--card);
+  color: var(--fg);
+  font:
+    600 13px 'Segoe UI',
+    sans-serif;
+  border: 1px solid var(--line);
+  padding: 9px 15px;
+  border-radius: 25px;
+  height: auto;
+  width: auto;
+  cursor: pointer;
+}
+.tourBar .tourPlay {
+  color: var(--highlight);
+}
+.tourBar .tourPlay:hover,
+.channel button:hover,
+.example button:hover {
+  border-color: var(--highlight);
+}
+.tourBar .tourPlay[aria-pressed='true'],
+.channel button[aria-pressed='true'],
+.example button[aria-pressed='true'] {
+  background: #c70f2b;
+  color: white;
+  border-color: transparent;
+}
+#projects .tourTip {
+  font:
+    400 15px/1.5 'Segoe UI',
+    sans-serif;
+  color: var(--muted);
+  margin: 9px 0 15px;
+  min-height: 3em;
+  letter-spacing: normal;
+}
+.example {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 17px;
+  margin: 18px 0;
+}
+.example > div {
+  margin: 14px 0;
+}
+.example p {
+  min-height: 4.7em;
+  margin: 0;
+}
+.channel {
+  margin: 18px 0;
+}
+#compose label[hidden] {
+  display: none;
+}
+#compose.chatMode .identity {
+  display: block;
+}
+#compose.chatMode [type='submit'] {
+  background: #08734d;
+  color: white;
+  border-color: #08734d;
+}
+.studyLink {
+  display: inline-block;
+  color: var(--highlight);
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.studyLink:hover {
+  text-decoration: underline;
+}
+@media all {
+  .counted b {
+    animation: setCount 0.44s ease-out;
+  }
+
+  .techs button:hover img,
+  .techs button:focus-visible img {
+    filter: drop-shadow(0 3px 9px color-mix(in srgb, var(--tint) 50%, transparent));
+  }
+}
+@media (max-width: 760px) {
+  .tourBar .tourPlay,
+  .example button {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  #projects .tourTip {
+    font-size: 14px;
+    min-height: 4.5em;
+    margin-bottom: 4px;
+  }
+
+  #projects .exhibit {
+    gap: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .devices button {
+    padding: 6px 9px;
+  }
+  .example {
+    padding: 12px;
+  }
+  .example button {
+    padding: 7px 9px;
+  }
+}
