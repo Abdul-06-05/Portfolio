@@ -553,29 +553,20 @@ html[data-still] .stackOrbit span,html[data-still] #introHero .scene .stackOrbit
 @media(max-width:760px){
 .tourBar .tourPlay,.example button{font-size:12px;padding:8px 11px}
 #projects .tourTip{font-size:14px;min-height:4.5em;margin-bottom:4px}
-#introHero .mist:after{display:none}
-#introHero .mist:before{animation-duration:24s}
-#introHero .scene .stackOrbit:before{animation:none}
-#introHero .stackOrbit span{animation-duration:7s}
+
 #projects .exhibit{gap:20px}
 }
 @media(max-width:380px){.devices button{padding:6px 9px}.example{padding:12px}.example button{padding:7px 9px}}
 
 @media (max-width:760px), (hover:none) and (pointer:coarse){
  @media all{
- #introHero .scene .subject{animation:mobileFloat 6s ease-in-out infinite;transition:transform .45s ease-out;transform:perspective(950px) translate3d(var(--tx,0px),var(--ty,0px),0) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
- #introHero .scene .orbit{animation:iris 1s ease both,orbit 20s linear infinite}
- #introHero .scene .stackOrbit:before{animation:orbit 42s linear infinite}
- #introHero .scene .stackOrbit span{animation-duration:3.4s}
- #introHero .scene .disc:not(.stackOrbit){animation:iris 1s ease both,phoneGlow 5s ease-in-out infinite}
- #introHero .scene .mist:before{animation-duration:13s}
- .techs button[aria-pressed=true] img{animation:tapIcon .6s ease-out}
+ #introHero .scene .subject{animation:mobileFloat 4.8s ease-in-out infinite;transition:none;transform-origin:50% 53%}
+
+ .techs button:active span{animation:salute .64s ease-out}
  }
 }
 @media(max-width:760px){#introHero .scene .subject{--centerX:50%}}
 @keyframes mobileFloat{0%,100%{translate:calc(var(--centerX,0%) - 3px) 0}50%{translate:calc(var(--centerX,0%) + 3px) -9px}}
-@keyframes phoneGlow{0%,100%{opacity:.62}50%{opacity:1}}
-@keyframes tapIcon{45%{scale:1.19;rotate:-6deg}}
 
 html[data-still] *,html[data-still] *:before,html[data-still] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 #opening:not([open]){display:none}
@@ -589,51 +580,18 @@ html[data-still] #motionSwitch:before{border-radius:0;width:0;height:0;backgroun
 @media(max-width:760px){#introHero #motionSwitch{font-size:12px;padding:7px 10px}#introHero .motionRow{margin-top:-8px;margin-bottom:-5px}}
 @media(max-width:365px){#introHero .motionRow .hello{gap:6px;font-size:10px}#introHero .motionRow .hello:before{width:14px}}
 
-@media(max-width:760px),(hover:none) and (pointer:coarse){
- header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
- #opening .ident .initial{filter:none!important}
- #opening .dial div{animation-duration:1.35s}
- #opening .ident:after{animation-duration:1.22s}
- #opening.leaving{animation:aperture .38s ease-out both}
- #opening.leaving .dial{animation:phoneExit .36s ease-out both}
- #opening.leaving .ident{animation:phoneExit .26s ease-out both}
- #introHero .scene{animation:none}
- #introHero .motionRow,#introHero h1 span,#introHero .role,#introHero .intro p,#introHero .actions{animation:phoneIn .4s ease-out backwards}
- #introHero h1 span+span{animation-delay:.045s}
- #introHero .role,#introHero .intro p{animation-delay:.09s}
- #introHero .actions{animation-delay:.13s}
- #introHero h1 i,#introHero h1 b,#introHero .hello{animation:none}
- #introHero .scene .subject{filter:none;animation-delay:.64s}
- #introHero .scene .subject img,#introHero:hover .scene .subject img,#introHero:has(.intro:hover) .scene .subject img{animation:phoneIn .54s .06s ease-out backwards;filter:none;transition:none}
- #introHero .scene .disc:not(.stackOrbit){animation:phoneGlow 5s .75s ease-in-out infinite alternate;mix-blend-mode:normal;opacity:.62}
- #introHero .scene .stackOrbit{animation:phoneIn .4s .2s ease-out backwards}
- #introHero .scene .orbit{animation:orbit 20s .65s linear infinite}
- #introHero .scene .stackOrbit:before{animation:none}
- #introHero .scene .mist:before,#introHero .scene .stackOrbit span{animation-delay:.72s}
- #introHero .scene .mist:after{display:none}
- #introHero .scene .stackOrbit span:nth-child(2){animation-delay:.9s}
- #introHero .scene .stackOrbit span:last-child{animation-delay:1.15s}
- #introHero.offstage .scene *,#introHero.offstage .scene *:before,.opening #introHero .mist:before{animation-play-state:paused!important}
+@media(max-width:760px){
+ #introHero .scene .orbit,#introHero .scene .disc{transition:none}
+ #introHero .scene .orbit{box-shadow:0 0 22px #ff123328}
+ #introHero .scene .disc:not(.stackOrbit):after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--glowX,50%) var(--glowY,50%),#ffaca34d,transparent 41%);opacity:var(--lit,0)}
  #introHero .scene .fire{height:min(490px,100vw);top:auto;bottom:0}
+ #introHero .scene .subject{backface-visibility:hidden}
 }
-
-@media(max-width:760px),(hover:none) and (pointer:coarse){
- #introHero .scene .subject img{backface-visibility:hidden}
- #introHero .scene .mist:before{animation:none;transform:scale(1.04)}
- #introHero .scene .orbit:before{filter:none}
- #introHero .scene .disc:not(.stackOrbit){animation:none}
- #introHero .scene .subject{will-change:transform}
- #introHero.offstage .scene .subject{will-change:auto}
- html.lean #introHero .scene .stackOrbit span{box-shadow:none}
- html.lean #introHero .scene .stackOrbit:before{display:none}
- html.lean #introHero .scene .fire{display:none}
- html.lean #opening .dial:before{animation:none}
- html.lean #opening .dial span,html.lean #opening .dial i{animation:none}
- html.lean #introHero .intro *{animation:none}
- html.lean #introHero .intro{animation:phoneIn .32s ease-out backwards}
+@supports not selector(:has(*)){
+ #introHero .subject img{animation:portraitIn 1.05s cubic-bezier(.16,.8,.23,1) both;filter:contrast(1.05) saturate(.9);-webkit-mask-image:linear-gradient(black 65%,transparent 95%)}
 }
-@keyframes phoneIn{from{transform:translate3d(0,10px,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
-@keyframes phoneExit{to{opacity:0;transform:scale(1.08)}}
+#introHero .scene .mist,#introHero .subject img,#introHero .orbit:before,#introHero .stackOrbit:before{-webkit-mask-repeat:no-repeat}
+.offscreen .techs span,.offscreen .techs img,#contact.offscreen:before,.opening #introHero .scene *:before,.opening #introHero .scene *:after,#introHero.offstage .scene *:after{animation-play-state:paused!important}
 
 /* The two inverse rotations keep each logo upright. Only transforms change. */
 @keyframes skillPath{
@@ -651,35 +609,12 @@ header,.method,#compose,dialog::backdrop{backdrop-filter:none;-webkit-backdrop-f
 header{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 #introHero .scene .subject{animation-delay:0s}
 @media(max-width:760px),(hover:none) and (pointer:coarse){
- #introHero .scene .fire{display:none}
- #introHero .scene .subject{animation-duration:4.8s}
- #introHero .scene .stackOrbit span{animation-duration:3s}
- #introHero .scene .orbit:before{background:linear-gradient(45deg,#ff3759,transparent 35%,#ffb7bf 75%,transparent)}
- #introHero .scene .stackOrbit:before{display:none}
- #introHero .scene .subject img{transition:none}
- #introHero .intro h1 i{transition:none}
- #introHero .scene .orbit{animation-duration:16s}
- .shown .techs button:not([aria-pressed=true]) img{animation:none}
- .satellite{box-shadow:none}
- .exhibit .screen{transform:none;transition:none}
- .exhibit .poster,.exhibit .phones{contain:paint}
- #up svg circle{transition:none}
- #bio .bioRoad.draw li{animation-duration:.35s}
-}
-
-@media(max-width:760px),(hover:none) and (pointer:coarse){
- /* Keep long sections stationary while the visitor scrolls. */
- section.shown,.shown .techs span,#projects .exhibit.rise .carousel,
- #projects .exhibit.rise .story,.rise .stackline img,#contact:before,
- .contactGrid.arrived .direct,.contactGrid.arrived form{animation:none}
- #contact:before{inset:0}
- #bio .bioRoad.draw li,.journey .passed>*{animation-duration:.32s}
- #introHero .scene .subject{backface-visibility:hidden}
- #introHero .scene .subject img{image-rendering:auto}
-
- .satellite:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:none}
  #wheel{contain:layout paint style}
  #up svg{pointer-events:none}
+}
+
+@media(max-width:880px){
+ .motion-wait:not(:focus-within),.motion-wait:not(:focus-within) img,.motion-wait:not(:focus-within) span,.motion-wait:not(:focus-within) svg{animation-play-state:paused!important}
 }
 </style></head>
 <body id="top"><script>
@@ -736,7 +671,7 @@ window.portfolioMotion=(()=>{
 <script>
 (()=>{
 const intro=document.getElementById('opening'),root=document.documentElement,motion=window.portfolioMotion;
-let exitTimer,endTimer;const phone=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
+let exitTimer,endTimer;
 function end(){
  clearTimeout(exitTimer);clearTimeout(endTimer);
  root.classList.remove('opening');intro.classList.remove('leaving');
@@ -745,8 +680,8 @@ function end(){
 function play(){
  if(motion.matches||intro.hasAttribute('open'))return;
  root.classList.add('opening');document.dispatchEvent(new Event('introstart'));try{intro.showModal()}catch{intro.setAttribute('open','')}
- exitTimer=setTimeout(()=>{root.classList.remove('opening');intro.classList.add('leaving')},phone.matches?1300:1620);
- endTimer=setTimeout(end,phone.matches?1700:2290);
+ exitTimer=setTimeout(()=>{root.classList.remove('opening');intro.classList.add('leaving')},1620);
+ endTimer=setTimeout(end,2290);
 }
 intro.querySelector('button').onclick=end;
 intro.oncancel=end;
@@ -986,6 +921,22 @@ function position(){
 }
 addEventListener('scroll',position,{passive:true});addEventListener('resize',refreshRange);refreshRange();
 new ResizeObserver(refreshRange).observe(document.body);
+// In the stacked layout, wait for each animated group to enter the viewport.
+const stacked=matchMedia('(max-width:880px)');
+const groups=document.querySelectorAll('.bank .techs,.exhibit .story,#compose,#bio .facts');
+const groupVisibility=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.classList.toggle('motion-wait',!entry.isIntersecting);
+},{rootMargin:'32px 0px'});
+function observeGroups(){
+ groupVisibility.disconnect();
+ groups.forEach(group=>{
+  group.classList.toggle('motion-wait',stacked.matches);
+  if(stacked.matches)groupVisibility.observe(group);
+ })
+}
+observeGroups();
+if(stacked.addEventListener)stacked.addEventListener('change',observeGroups);
+else stacked.addListener(observeGroups);
 const activityObserver=new IntersectionObserver(events=>events.forEach(({target,isIntersecting})=>target.classList.toggle('offscreen',!isIntersecting)));
 document.querySelectorAll('#skills,#bio,#contact').forEach(node=>activityObserver.observe(node));
 const stats=document.querySelector('.proof');
@@ -1137,12 +1088,15 @@ document.querySelectorAll('.exhibit').forEach(card=>{
  card.querySelectorAll('[data-dir]').forEach(btn=>btn.onclick=()=>state.step(Number(btn.dataset.dir)));
  screen.onclick=()=>{current=state;display();box.showModal()};
  poster.onpointermove=e=>{
-  if(e.pointerType!=='mouse'||window.portfolioMotion.matches)return;
+  if(window.portfolioMotion.matches)return;
   let r=poster.getBoundingClientRect();
   screen.style.setProperty('--pitch',(0.5-(e.clientY-r.top)/r.height)*7+'deg');
   screen.style.setProperty('--yaw',((e.clientX-r.left)/r.width-.5)*9+'deg')
  };
  poster.onpointerleave=()=>{screen.style.removeProperty('--pitch');screen.style.removeProperty('--yaw')};
+ poster.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')poster.onpointermove(e)},{passive:true});
+ poster.addEventListener('pointercancel',poster.onpointerleave,{passive:true});
+ poster.addEventListener('pointerup',poster.onpointerleave,{passive:true});
 });
 box.querySelectorAll('[data-dir]').forEach(btn=>btn.onclick=()=>current.step(Number(btn.dataset.dir)));
 box.querySelector('#closeShot').onclick=()=>box.close();
@@ -1264,7 +1218,11 @@ wheel.onpointerenter=e=>{if(e.pointerType==='mouse')hovered=true};
 wheel.onpointerleave=()=>{hovered=false;start()};
 reduce.addEventListener('change',()=>{trail();start()});
 new IntersectionObserver(events=>{visible=events[0].isIntersecting;start()}).observe(wheel);
-function arrange(){if(innerWidth<=880)bank.prepend(panel);else bank.append(panel)}
+function arrange(){
+ const first=innerWidth<=880;
+ if(first&&bank.firstElementChild!==panel)bank.prepend(panel);
+ if(!first&&bank.lastElementChild!==panel)bank.append(panel)
+}
 arrange();window.addEventListener('resize',arrange);sync()
 })();
 </script>
@@ -1272,7 +1230,13 @@ arrange();window.addEventListener('resize',arrange);sync()
 document.querySelectorAll('a[href="#about"]').forEach(link=>link.addEventListener('click',()=>{
  if(reduce.matches)return;
  const replayHero=()=>{if(scrollY>100)return;hero.classList.add('restartHero');void hero.offsetWidth;hero.classList.remove('restartHero')};
- if(scrollY<=100)replayHero();else document.addEventListener('scrollend',replayHero,{once:true});
+ if(scrollY<=100)replayHero();
+ else{
+  let timeout;
+  const check=()=>{if(scrollY<=100){cleanup();replayHero()}};
+  function cleanup(){clearTimeout(timeout);removeEventListener('scroll',check)}
+  addEventListener('scroll',check,{passive:true});timeout=setTimeout(cleanup,2400)
+ }
 }));
 </script><script>
 (()=>{
@@ -1284,49 +1248,49 @@ document.querySelectorAll('a[href="#about"]').forEach(link=>link.addEventListene
 const target=document.querySelector('#introHero'),canvas=target.querySelector('.fire'),ctx=canvas.getContext('2d'),still=window.portfolioMotion;
 let active=false,id=0,stamp=0,delay=0;
 const small=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
-const lean=()=>small.matches&&document.documentElement.classList.contains('lean');
-function checkMobileFrames(){
- if(!small.matches||still.matches||lean()||document.hidden)return;
- let last=0,missed=0,elapsed=0;
- function sample(t){
-  if(document.hidden||still.matches||!small.matches||lean())return;
-  if(last){
-   elapsed+=t-last;
-   if(t-last>65)missed++;
-   if(missed>=5){document.documentElement.classList.add('lean');return}
-  }
-  last=t;
-  if(elapsed<2600)requestAnimationFrame(sample)
- }
- requestAnimationFrame(sample)
-}
-document.addEventListener('introstart',checkMobileFrames);
+
 small.addEventListener?.('change',()=>{suspend();start()});
 
 function suspend(){clearTimeout(delay);cancelAnimationFrame(id);id=0}
-document.addEventListener('introstart',suspend);
-document.addEventListener('introend',()=>{suspend();delay=setTimeout(start,small.matches?420:0)});
+document.addEventListener('introstart',()=>{suspend();reset();if(small.matches)prepareSparks()});
+document.addEventListener('introend',()=>{suspend();delay=setTimeout(start,0)});
 
 const points=Array.from({length:60},(_,i)=>[Math.random(),Math.random(),Math.random()*.85+.2,Math.random()*6]);
-const phonePoints=points.slice(0,15);
+// Pre-render the original ember and glow once per particle, then composite on touch screens.
+let sprites;
+function prepareSparks(){
+ if(sprites)return;
+ sprites=points.map(([, ,radius])=>{
+ const tile=document.createElement('canvas');tile.width=tile.height=28;
+ const g=tile.getContext('2d');
+ g.shadowColor='#ff2a16';g.shadowBlur=8;g.fillStyle='rgb(255,139,88)';
+ g.beginPath();g.arc(14,14,radius*1.6,0,2*Math.PI);g.fill();
+ return tile
+ });
+}
+let cw=0,ch=0;
+const sizeCanvas=()=>{cw=canvas.clientWidth;ch=canvas.clientHeight};
+new ResizeObserver(sizeCanvas).observe(canvas);sizeCanvas();
 function draw(t){
  id=0;
- if(small.matches||!active||still.matches||document.hidden||document.getElementById('opening').hasAttribute('open'))return;
+ if(!active||still.matches||document.hidden||document.getElementById('opening').hasAttribute('open'))return;
  id=requestAnimationFrame(draw);
- const narrow=small.matches;if(t-stamp<(narrow?60:33))return;stamp=t;
- const w=canvas.clientWidth,h=canvas.clientHeight;
+ const narrow=small.matches;if(t-stamp<33)return;stamp=t;
+ if(narrow)prepareSparks();
+ const w=cw,h=ch;if(!w||!h)return;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  ctx.clearRect(0,0,w,h);
  const depth=h;
  ctx.shadowBlur=narrow?0:8;ctx.shadowColor='#ff2a16';
- for(const [u,v,r,k] of (narrow?phonePoints:points)){
+ for(let i=0;i<points.length;i++){const [u,v,r,k]=points[i];
  const x=(narrow?u:.33+.69*u)*w+Math.sin(k+t*.00063)*14;
  const z=(v+t*.000041*r)%1;
  const y=h-depth*z,alpha=Math.sin(z*Math.PI)*(.45+.35*Math.sin(k+t*.0016));
- ctx.fillStyle='rgba(255,139,88,'+alpha+')';ctx.beginPath();ctx.arc(x,y,r*1.6,0,Math.PI*2);ctx.fill()
+ if(narrow){ctx.globalAlpha=alpha;ctx.drawImage(sprites[i],x-14,y-14)}
+ else{ctx.globalAlpha=1;ctx.fillStyle='rgba(255,139,88,'+alpha+')';ctx.beginPath();ctx.arc(x,y,r*1.6,0,Math.PI*2);ctx.fill()}
  }
 }
-function start(){if(id)cancelAnimationFrame(id);if(still.matches||lean())ctx.clearRect(0,0,canvas.width,canvas.height);draw(performance.now())}
+function start(){if(id)cancelAnimationFrame(id);if(still.matches)ctx.clearRect(0,0,canvas.width,canvas.height);draw(performance.now())}
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;target.classList.toggle('offstage',!active);if(active)start();else suspend()}).observe(target);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else start()});
 still.addEventListener('change',start);
@@ -1335,28 +1299,24 @@ const wide=matchMedia('(min-width:761px)'),opening=document.querySelector('#open
 let goalX=0,goalY=0,goalLight=0,frame=0,previous=0;
 const layers=[portrait,ring,halo,mist,canvas];
 let releaseTimer;
-function releaseTouch(){
- clearTimeout(releaseTimer);
- for(const k of ['--tx','--ty','--ry','--rx'])portrait.style.removeProperty(k);
-}
+function releaseTouch(){clearTimeout(releaseTimer);rest()}
 function touchPose(e){
  if(e.pointerType!=='touch'||!e.isPrimary||still.matches||opening.open||e.target.closest('a,button'))return;
- const r=portrait.getBoundingClientRect();
- if(e.clientY<r.top||e.clientY>r.bottom)return;
- const clamp=n=>Math.max(-1,Math.min(1,n));
- const x=clamp((e.clientX-r.left)*2/r.width-1),y=clamp((e.clientY-r.top)*2/r.height-1);
+ const r=wide.matches?target.getBoundingClientRect():portrait.getBoundingClientRect();
+ const centerY=r.top+r.height/2;
+ const radius=r.height/2;
+ if(Math.abs(e.clientY-centerY)>radius)return;
  clearTimeout(releaseTimer);
- portrait.style.setProperty('--tx',x*9+'px');
- portrait.style.setProperty('--ty',y*5+'px');
- portrait.style.setProperty('--ry',x*5+'deg');
- portrait.style.setProperty('--rx',-y*3+'deg');
+ goalX=Math.max(-1,Math.min(1,(e.clientX-innerWidth/2)/(Math.min(innerWidth,target.clientWidth)/2)));
+ goalY=Math.max(-1,Math.min(1,(e.clientY-centerY)/radius));
+ goalLight=1;kick()
 }
 target.addEventListener('pointerdown',touchPose,{passive:true});
 target.addEventListener('pointermove',touchPose,{passive:true});
-window.addEventListener('pointerup',e=>{if(e.pointerType==='touch')releaseTimer=setTimeout(releaseTouch,450)},{passive:true});
+window.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&goalLight){clearTimeout(releaseTimer);releaseTimer=setTimeout(releaseTouch,450)}},{passive:true});
 window.addEventListener('pointercancel',releaseTouch,{passive:true});
-still.addEventListener('change',releaseTouch);
-window.addEventListener('pagehide',releaseTouch);
+window.addEventListener('pagehide',reset);
+
 const axes=Array.from({length:5},()=>({v:0,speed:0}));
 function reset(){
  cancelAnimationFrame(frame);frame=previous=goalX=goalY=goalLight=0;
@@ -1371,14 +1331,19 @@ function ease(a,goal,rate,dt){
 }
 function follow(t){
  frame=0;
- if(!wide.matches||still.matches||document.hidden||opening.open){reset();return}
+ if(still.matches||document.hidden||opening.open){reset();return}
  const dt=previous?Math.min(.05,(t-previous)/1000):1/60;previous=t;
  const x=ease(axes[0],goalX,24,dt),y=ease(axes[1],goalY,24,dt);
  const u=ease(axes[2],goalX,13,dt),v=ease(axes[3],goalY,13,dt),light=ease(axes[4],goalLight,12,dt);
- const scale=Math.min(1,innerWidth/1260);
+ const scale=wide.matches?Math.min(1,innerWidth/1260):Math.min(1,innerWidth/720);
  portrait.style.transform='perspective(1400px) translate3d('+x*18*scale+'px,'+y*8*scale+'px,0) rotateY('+x*4.5+'deg) rotateX('+(-y*2.4)+'deg)';
- ring.style.translate=(-u*13*scale)+'px calc(-50% - '+v*8*scale+'px)';
+ if(!wide.matches){
+  ring.style.translate='calc(50% - '+u*13*scale+'px) '+(-v*8*scale)+'px';
+  halo.style.translate='calc(50% - '+u*7*scale+'px) '+(-v*4*scale)+'px';
+ }else{
+  ring.style.translate=(-u*13*scale)+'px calc(-50% - '+v*8*scale+'px)';
  halo.style.translate=(-u*7*scale)+'px calc(-50% - '+v*4*scale+'px)';
+ }
  halo.style.setProperty('--glowX',(50+x*42)+'%');halo.style.setProperty('--glowY',(50+y*42)+'%');halo.style.setProperty('--lit',light);
  mist.style.transform='translate3d('+(-u*21*scale)+'px,'+(-v*12*scale)+'px,0)';
  canvas.style.transform='translate3d('+x*9*scale+'px,'+y*5*scale+'px,0)';
@@ -1388,16 +1353,17 @@ function follow(t){
 function kick(){if(!frame)frame=requestAnimationFrame(follow)}
 function rest(){if(goalLight){goalX=goalY=goalLight=0;kick()}}
 target.addEventListener('pointermove',e=>{
- if(!wide.matches||still.matches||opening.open||e.pointerType!=='mouse')return;
+ if(still.matches||opening.open||e.pointerType!=='mouse')return;
  const r=target.getBoundingClientRect();
  goalX=Math.max(-1,Math.min(1,(e.clientX-r.left)*2/r.width-1));
  goalY=Math.max(-1,Math.min(1,(e.clientY-r.top)*2/r.height-1));
  goalLight=1;kick();
 },{passive:true});
-target.addEventListener('pointerleave',rest);target.addEventListener('pointercancel',rest);
+target.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')rest()});target.addEventListener('pointercancel',rest);
 window.addEventListener('blur',rest);window.addEventListener('scroll',rest,{passive:true});
 window.addEventListener('pageshow',()=>{
- target.classList.toggle('offstage',target.getBoundingClientRect().bottom<=0);
+ active=target.getBoundingClientRect().bottom>0&&target.getBoundingClientRect().top<innerHeight;
+ target.classList.toggle('offstage',!active);
  start()
 });
 document.addEventListener('visibilitychange',reset);still.addEventListener('change',reset);if(wide.addEventListener)wide.addEventListener('change',reset);else wide.addListener(reset);
