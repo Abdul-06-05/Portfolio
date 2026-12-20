@@ -588,6 +588,52 @@ html[data-still] #introHero #motionSwitch{color:white;background:#bb0a29;border-
 html[data-still] #motionSwitch:before{border-radius:0;width:0;height:0;background:none;border-left:8px solid white;border-block:5px solid transparent;box-shadow:none}
 @media(max-width:760px){#introHero #motionSwitch{font-size:12px;padding:7px 10px}#introHero .motionRow{margin-top:-8px;margin-bottom:-5px}}
 @media(max-width:365px){#introHero .motionRow .hello{gap:6px;font-size:10px}#introHero .motionRow .hello:before{width:14px}}
+
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
+ #opening .ident .initial{filter:none!important}
+ #opening .dial div{animation-duration:1.35s}
+ #opening .ident:after{animation-duration:1.22s}
+ #opening.leaving{animation:aperture .38s ease-out both}
+ #opening.leaving .dial{animation:phoneExit .36s ease-out both}
+ #opening.leaving .ident{animation:phoneExit .26s ease-out both}
+ #introHero .scene{animation:none}
+ #introHero .motionRow,#introHero h1 span,#introHero .role,#introHero .intro p,#introHero .actions{animation:phoneIn .4s ease-out backwards}
+ #introHero h1 span+span{animation-delay:.045s}
+ #introHero .role,#introHero .intro p{animation-delay:.09s}
+ #introHero .actions{animation-delay:.13s}
+ #introHero h1 i,#introHero h1 b,#introHero .hello{animation:none}
+ #introHero .scene .subject{filter:none;animation-delay:.64s}
+ #introHero .scene .subject img,#introHero:hover .scene .subject img,#introHero:has(.intro:hover) .scene .subject img{animation:phoneIn .54s .06s ease-out backwards;filter:none;transition:none}
+ #introHero .scene .disc:not(.stackOrbit){animation:phoneGlow 5s .75s ease-in-out infinite alternate;mix-blend-mode:normal;opacity:.62}
+ #introHero .scene .stackOrbit{animation:phoneIn .4s .2s ease-out backwards}
+ #introHero .scene .orbit{animation:orbit 20s .65s linear infinite}
+ #introHero .scene .stackOrbit:before{animation:none}
+ #introHero .scene .mist:before,#introHero .scene .stackOrbit span{animation-delay:.72s}
+ #introHero .scene .mist:after{display:none}
+ #introHero .scene .stackOrbit span:nth-child(2){animation-delay:.9s}
+ #introHero .scene .stackOrbit span:last-child{animation-delay:1.15s}
+ #introHero.offstage .scene *,#introHero.offstage .scene *:before,.opening #introHero .mist:before{animation-play-state:paused!important}
+ #introHero .scene .fire{height:min(490px,100vw);top:auto;bottom:0}
+}
+
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+ #introHero .scene .subject img{backface-visibility:hidden}
+ #introHero .scene .mist:before{animation:none;transform:scale(1.04)}
+ #introHero .scene .orbit:before{filter:none}
+ #introHero .scene .disc:not(.stackOrbit){animation:none}
+ #introHero .scene .subject{will-change:transform}
+ #introHero.offstage .scene .subject{will-change:auto}
+ html.lean #introHero .scene .stackOrbit span,html.lean #introHero .scene .orbit{animation:none}
+ html.lean #introHero .scene .stackOrbit:before{display:none}
+ html.lean #introHero .scene .fire{display:none}
+ html.lean #opening .dial:before{animation:none}
+ html.lean #opening .dial span,html.lean #opening .dial i{animation:none}
+ html.lean #introHero .intro *{animation:none}
+ html.lean #introHero .intro{animation:phoneIn .32s ease-out backwards}
+}
+@keyframes phoneIn{from{transform:translate3d(0,10px,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes phoneExit{to{opacity:0;transform:scale(1.08)}}
 </style></head>
 <body id="top"><script>
 window.portfolioMotion=(()=>{
@@ -632,17 +678,17 @@ window.portfolioMotion=(()=>{
 <script>
 (()=>{
 const intro=document.getElementById('opening'),root=document.documentElement,motion=window.portfolioMotion;
-let exitTimer,endTimer;
+let exitTimer,endTimer;const phone=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
 function end(){
  clearTimeout(exitTimer);clearTimeout(endTimer);
  root.classList.remove('opening');intro.classList.remove('leaving');
- if(intro.hasAttribute('open')){if(intro.close)intro.close();else intro.removeAttribute('open')}
+ if(intro.hasAttribute('open')){if(intro.close)intro.close();else intro.removeAttribute('open');document.dispatchEvent(new Event('introend'))}
 }
 function play(){
  if(motion.matches||intro.hasAttribute('open'))return;
- root.classList.add('opening');if(intro.showModal)intro.showModal();else intro.setAttribute('open','');
- exitTimer=setTimeout(()=>{root.classList.remove('opening');intro.classList.add('leaving')},1620);
- endTimer=setTimeout(end,2290);
+ root.classList.add('opening');document.dispatchEvent(new Event('introstart'));if(intro.showModal)intro.showModal();else intro.setAttribute('open','');
+ exitTimer=setTimeout(()=>{root.classList.remove('opening');intro.classList.add('leaving')},phone.matches?1300:1620);
+ endTimer=setTimeout(end,phone.matches?1700:2290);
 }
 intro.querySelector('button').onclick=end;
 intro.oncancel=end;
@@ -750,13 +796,13 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(fal
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggleMenu(false);menu.focus()}});
 const hero=document.querySelector('#introHero'),reduce=window.portfolioMotion;
 const nameTitle=hero.querySelector('h1');
-function sizeName(){
+let previousWidth=0;function sizeName(){
  const line=nameTitle.lastElementChild;
  if(line.scrollWidth>line.clientWidth+2) nameTitle.classList.add('fallback');
  const ratio=Math.min(1,line.clientWidth/line.scrollWidth);
  for(const part of nameTitle.children)part.style.scale=ratio+' 1';
 }
-sizeName();addEventListener('resize',sizeName);
+function fitTitle(){if(previousWidth===innerWidth)return;previousWidth=innerWidth;sizeName()}fitTitle();addEventListener('resize',fitTitle);
 const reveal=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('shown');reveal.unobserve(item.target)}}),{threshold:.06});
 document.querySelectorAll('section').forEach(el=>reveal.observe(el));
 const anchors=[...links.querySelectorAll('a')];
@@ -1140,19 +1186,48 @@ document.querySelectorAll('a[href="#about"]').forEach(link=>link.addEventListene
 </script><script>
 (()=>{
 const target=document.querySelector('#introHero'),canvas=target.querySelector('.fire'),ctx=canvas.getContext('2d'),still=window.portfolioMotion;
-let active=false,id=0,stamp=0;
+let active=false,id=0,stamp=0,delay=0;
+const small=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
+const lean=()=>small.matches&&document.documentElement.classList.contains('lean');
+function checkMobileFrames(){
+ if(!small.matches||still.matches||lean()||document.hidden)return;
+ let last=0,missed=0,elapsed=0;
+ function sample(t){
+  if(document.hidden||still.matches||!small.matches||lean())return;
+  if(last){
+   elapsed+=t-last;
+   if(t-last>52)missed++;
+   if(missed>=3){
+    document.documentElement.classList.add('lean');
+    suspend();
+    return;
+   }
+  }
+  last=t;
+  if(elapsed<3200)requestAnimationFrame(sample)
+ }
+ requestAnimationFrame(sample)
+}
+document.addEventListener('introstart',checkMobileFrames);
+if(document.getElementById('opening').open)checkMobileFrames();
+small.addEventListener?.('change',()=>{suspend();start()});
+
+function suspend(){clearTimeout(delay);cancelAnimationFrame(id);id=0}
+document.addEventListener('introstart',suspend);
+document.addEventListener('introend',()=>{suspend();delay=setTimeout(start,small.matches?420:0)});
+
 const points=Array.from({length:60},(_,i)=>[Math.random(),Math.random(),Math.random()*.85+.2,Math.random()*6]);
-const phonePoints=points.slice(0,24);
+const phonePoints=points.slice(0,15);
 function draw(t){
  id=0;
- if(!active||still.matches)return;
+ if(lean()||!active||still.matches||document.hidden||document.getElementById('opening').hasAttribute('open'))return;
  id=requestAnimationFrame(draw);
- if(t-stamp<33)return;stamp=t;
- const w=target.clientWidth,h=target.clientHeight;
+ const narrow=small.matches;if(t-stamp<(narrow?60:33))return;stamp=t;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  ctx.clearRect(0,0,w,h);
- const narrow=w<=760,depth=narrow?Math.min(w,490):h;
- ctx.shadowBlur=8;ctx.shadowColor='#ff2a16';
+ const depth=h;
+ ctx.shadowBlur=narrow?0:8;ctx.shadowColor='#ff2a16';
  for(const [u,v,r,k] of (narrow?phonePoints:points)){
  const x=(narrow?u:.33+.69*u)*w+Math.sin(k+t*.00063)*14;
  const z=(v+t*.000041*r)%1;
@@ -1160,8 +1235,9 @@ function draw(t){
  ctx.fillStyle='rgba(255,139,88,'+alpha+')';ctx.beginPath();ctx.arc(x,y,r*1.6,0,Math.PI*2);ctx.fill()
  }
 }
-function start(){if(id)cancelAnimationFrame(id);if(still.matches)ctx.clearRect(0,0,canvas.width,canvas.height);draw(performance.now())}
-new IntersectionObserver(([entry])=>{active=entry.isIntersecting;start()}).observe(target);
+function start(){if(id)cancelAnimationFrame(id);if(still.matches||lean())ctx.clearRect(0,0,canvas.width,canvas.height);draw(performance.now())}
+new IntersectionObserver(([entry])=>{active=entry.isIntersecting;target.classList.toggle('offstage',!active);if(active)start();else suspend()}).observe(target);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else start()});
 still.addEventListener('change',start);
 const portrait=target.querySelector('.subject'),ring=target.querySelector('.orbit'),halo=target.querySelector('.disc'),mist=target.querySelector('.mist');
 const wide=matchMedia('(min-width:761px)'),opening=document.querySelector('#opening');
