@@ -228,3 +228,38 @@ header {
     will-change: auto;
   }
 }
+
+/* Keep the short phone intro in sync with the dialog timers in intro.js. */
+#opening.compact .initial,
+#opening.compact .streak,
+#opening.compact .ident strong,
+#opening.compact .ident small {
+  animation-duration: 220ms;
+}
+#opening.compact .initial.end { animation-delay: 30ms; }
+#opening.compact .streak { animation-delay: 60ms; }
+#opening.compact .ident strong { animation-delay: 95ms; }
+#opening.compact .ident small { animation-delay: 145ms; }
+#opening.compact .ident::after { animation-duration: 530ms; }
+#opening.compact .dial { animation-duration: 350ms; }
+#opening.compact.leaving,
+#opening.compact.leaving .dial { animation-duration: 230ms; }
+#opening.compact.leaving .ident { animation-duration: 145ms; }
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #introHero .mist::before,
+  #introHero .mist::after { animation: none; }
+
+  .mobile-scrolling #introHero .subject,
+  .mobile-scrolling #introHero .stackOrbit,
+  .mobile-scrolling #introHero .stackOrbit span,
+  .mobile-scrolling #introHero .orbit,
+  .mobile-scrolling #introHero .orbit::before,
+  .mobile-scrolling #introHero .stackOrbit::before,
+  .mobile-scrolling #wheel .satellite,
+  .mobile-scrolling .techs span,
+  .mobile-scrolling .techs img,
+  .mobile-scrolling #contact::before {
+    animation-play-state: paused !important;
+  }
+}
