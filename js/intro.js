@@ -18,6 +18,8 @@
   }
   function play() {
     if (motion.matches || intro.hasAttribute('open')) return;
+    const compact = matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)').matches;
+    intro.classList.toggle('compact', compact);
     root.classList.add('opening');
     document.dispatchEvent(new Event('introstart'));
     try {
@@ -28,8 +30,8 @@
     exitTimer = setTimeout(() => {
       root.classList.remove('opening');
       intro.classList.add('leaving');
-    }, 1620);
-    endTimer = setTimeout(end, 2290);
+    }, compact ? 560 : 1620);
+    endTimer = setTimeout(end, compact ? 800 : 2290);
   }
   intro.querySelector('button').onclick = end;
   intro.oncancel = end;

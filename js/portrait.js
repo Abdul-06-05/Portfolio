@@ -11,6 +11,24 @@
     delay = 0;
   const small = matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
 
+  const mobileCount = 15;
+  let scrolling = false, scrollTimer;
+  function resumeMotion() {
+    scrolling = false;
+    document.documentElement.classList.remove('mobile-scrolling');
+    if (active) start();
+  }
+  window.addEventListener('scroll', () => {
+    if (!small.matches || still.matches) return;
+    if (!scrolling) {
+      scrolling = true;
+      suspend();
+      document.documentElement.classList.add('mobile-scrolling');
+    }
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(resumeMotion, 140);
+  }, { passive: true });
+
   small.addEventListener?.('change', () => {
     suspend();
     start();
@@ -49,7 +67,7 @@
     g.shadowColor = '#ff2a16';
     g.shadowBlur = 8;
     g.fillStyle = 'rgb(255,139,88)';
-    points.forEach(([, , radius], i) => {
+    points.slice(0, mobileCount).forEach(([, , radius], i) => {
       const x = (i % 10) * 28,
         y = Math.floor(i / 10) * 28;
       g.save();
@@ -75,6 +93,7 @@
     id = 0;
     if (
       !active ||
+      (scrolling && small.matches) ||
       still.matches ||
       document.hidden ||
       document.getElementById('opening').hasAttribute('open')
@@ -82,7 +101,7 @@
       return;
     id = requestAnimationFrame(draw);
     const narrow = small.matches;
-    if (t - stamp < 33) return;
+    if (t - stamp < (narrow ? 48 : 33)) return;
     stamp = t;
     if (narrow) prepareSparks();
     const w = cw,
@@ -96,7 +115,8 @@
     const depth = h;
     ctx.shadowBlur = narrow ? 0 : 8;
     ctx.shadowColor = '#ff2a16';
-    for (let i = 0; i < points.length; i++) {
+    const count = narrow ? mobileCount : points.length;
+    for (let i = 0; i < count; i++) {
       const [u, v, r, k] = points[i];
       const x = (narrow ? u : 0.33 + 0.69 * u) * w + Math.sin(k + t * 0.00063) * 14;
       const z = (v + t * 0.000041 * r) % 1;
